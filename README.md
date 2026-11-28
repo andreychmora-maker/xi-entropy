@@ -80,7 +80,7 @@ magma xi_entropy_verification.m
 Full execution with `N_LIVE := 55000` completes in **`37.690 s`** (32.09 MB RAM on Magma V2.30-1).
 
 ### Magma Online Calculator
-Paste the contents of `xi_entropy_verification.m` directly into the [Magma Online Calculator](http://magma.maths.usyd.edu.au/calc/) and click **Submit** (completes in ~38 s within the 60-second sandbox limit; optionally set `N_LIVE := 10000;` in Part 5 for a ~15-second run).
+Paste the contents of `xi_entropy_verification.m` directly into the [Magma Online Calculator](https://magma-maths.org/calc/) and click **Run** (completes in ~38 s within the 60-second sandbox limit; optionally set `N_LIVE := 10000;` in Part 5 for a ~15-second run).
 
 ---
 
