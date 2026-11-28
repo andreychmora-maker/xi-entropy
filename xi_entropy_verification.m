@@ -4,8 +4,8 @@
  * "Asymptotics of xi-Entropy and Optimal Parameter Selection for
  *  Reed-Solomon Masked Cryptosystems" (Andrey L. Chmora, 2026)
  *
- * Compatible with Magma V2.29 and Magma Online Calculator 
- * (~53 s at N_LIVE=55000; set N_LIVE=10000 for ~15 s).
+ * Compatible with Magma V2.30-1 and Magma Online Calculator 
+ * (completing in 37.690 s at N_LIVE=55000).
  * ============================================================================ */
 
 t_start := Cputime();
