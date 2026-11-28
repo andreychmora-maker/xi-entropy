@@ -4,7 +4,8 @@
  * "Asymptotics of xi-Entropy and Optimal Parameter Selection for
  *  Reed-Solomon Masked Cryptosystems" (Andrey L. Chmora, 2026)
  *
- * Compatible with Magma V2.29 and Magma Online Calculator (< 10 s runtime).
+ * Compatible with Magma V2.29 and Magma Online Calculator 
+ * (~53 s at N_LIVE=55000; set N_LIVE=10000 for ~15 s).
  * ============================================================================ */
 
 t_start := Cputime();
@@ -95,10 +96,16 @@ function StaticHxi(n, q, w_xi)
     return LogBinom(n, w_xi) / LN2 + (RR!w_xi) * Log2(RR!q - 1);
 end function;
 
+/* Unconditional Hamming-ball volume bound (Theorem 1, Part 4):
+   H_grind >= -log2(|B_{n,t}| / |H_{n,W}|) for arbitrary guess g in F_q^n */
 function OverThreshGrind(n, q, W, t)
-    dt := W - t;
-    log2_prob := (LogBinom(W, dt) - LogBinom(n, dt)) / LN2 - (RR!dt) * Log2(RR!q - 1);
-    return -log2_prob;
+    log_q1     := Log(RR!q - 1);
+    log_sphere := LogBinom(n, W) + (RR!W) * log_q1;
+    terms      := [LogBinom(n, r) + (RR!r) * log_q1 : r in [0..t]];
+    max_term   := Max(terms);
+    sum_exp    := &+[Exp(x - max_term) : x in terms];
+    log_ball   := max_term + Log(sum_exp);
+    return (log_sphere - log_ball) / LN2;
 end function;
 
 /* Exact double sum (Eq. 14): returns H_pair (bits) and E[C | collision] */
